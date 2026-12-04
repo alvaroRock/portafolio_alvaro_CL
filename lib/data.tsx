@@ -89,8 +89,8 @@ export const jobs: Job[] = [
         title: "Ingeniero de Sistemas Junior",
         period: "mar. 2024 – mar. 2026",
         bullets: [
-          "Tech Lead, junto a practicantes, de la migración de la intranet corporativa (+50 usuarios) desde ASP, Java y CodeIgniter 3 a PHP 8 y CodeIgniter 4, con módulos nuevos en React y Node.js.",
-          "Levantamiento de requerimientos y diseño de arquitectura junto a AgileSoft, proyectando el despliegue en Kubernetes.",
+          "Tech Lead, junto a practicantes, de la migración de la intranet corporativa desde ASP, Java y CodeIgniter 3 a PHP 8 y CodeIgniter 4, con módulos nuevos en React y Node.js.",
+          "Participé con AgileSoft en el levantamiento de requerimientos y diseño de arquitectura. Apliqué mejora continua en dashboards y procesos de despliegue para reducir riesgos tecnológicos, abordando vulnerabilidades de sistemas heredados y el retiro de 3 servidores Windows Server 2003. Incorporé Git/GitLab, CI/CD, Docker y Podman.",
           "Modernicé 3 servidores y di de baja Windows Server 2003 por vulnerabilidades. Implementé Git/GitLab, pipelines CI/CD, Docker, Podman y pruebas unitarias y de integración.",
           "Desarrollé packages, procedimientos y funciones PL/SQL para la interoperabilidad bidireccional entre Oracle EBS y CSB System, con programas concurrentes y coordinación técnica con CSB System.",
           "Modelamiento de procesos BPMN 2.0 y optimización de consultas SQL, PL/SQL y formularios Oracle Forms para RR. HH., Comercial, Industrial y Finanzas.",
