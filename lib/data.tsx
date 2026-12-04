@@ -41,7 +41,10 @@ export const toolGroups: { title: string; tools: Tool[] }[] = [
       { name: "GitLab CI/CD", icon: SiGitlab, color: "#fc6d26" }]
   },
 ];
-export const certs = ["Oracle PL/SQL Avanzado", "PostgreSQL", "ISO 27001 y Desarrollo de Software Seguro", "Node.js 2025: APIs RESTful", "Docker OCI con Podman", "Tableau Public Specialist", "CertiProf BI Foundation (BIFPC)", "Scrum, Kanban y JIRA"];
+export const certs = ["Oracle PL/SQL Avanzado", "PostgreSQL", "ISO 27001 y Desarrollo de Software Seguro", "Node.js 2025: APIs RESTful", "Docker OCI con Podman", 
+                      "Tableau Public Specialist", "CertiProf BI Foundation (BIFPC)", "Scrum, Kanban y JIRA,", "Salesforce para administradores esencial", "Curso completo de Claude",
+                      "Comunicación Efectiva Potencia tus Habilidades Clave", "Gestiona tu proyecto con JIRA y SCRUM desde cero", "Inteligencia Artificial para Negocios",
+                      "SQL de cero Tu guía práctica con PostgreSQL"];
 export const projects = [
   { t: "Migración e integración ERP", d: "Intranet a PHP 8 y CodeIgniter 4, conectada al ERP Oracle.", tags: ["Oracle EBS", "PL/SQL", "React", "GitLab"] },
   { t: "Integración Oracle EBS ↔ CSB System", d: "Integración bidireccional vía PL/SQL y programas concurrentes, junto a levantamiento de requerimientos y modelamiento BPMN 2.0.",  tags: ["Oracle EBS", "PL/SQL", "BPMN 2.0", "CSB System", "GitLab"],},

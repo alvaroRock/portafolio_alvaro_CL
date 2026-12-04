@@ -2,7 +2,7 @@
 
 Portafolio profesional y vitrina de proyectos de **Álvaro Cáceres Leiva**, Ingeniero en Informática Empresarial con foco en **Ingeniería de Software**, **Business Intelligence**, **integración de sistemas ERP** y **automatización de procesos con IA**.
 
-🔗 **Demo en vivo:** [tu-dominio.vercel.app](https://tu-dominio.vercel.app)
+🔗 **Demo en vivo:** [portafolio-alvaro-cl.vercel.app](https://portafolio-alvaro-cl.vercel.app/)
 
 ---
 
@@ -23,10 +23,3 @@ Portafolio profesional y vitrina de proyectos de **Álvaro Cáceres Leiva**, Ing
 - **Despliegue:** [Vercel](https://vercel.com/)
 
 ---
-
-## Ejecución en local
-
-1. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/TU_USUARIO/TU_REPO.git](https://github.com/TU_USUARIO/TU_REPO.git)
-   cd TU_REPO
