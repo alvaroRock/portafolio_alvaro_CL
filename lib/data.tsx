@@ -1,6 +1,7 @@
 import type { IconType } from "react-icons";
-import { SiN8N, SiClaude, SiGithubcopilot, SiOpenaigym, SiGooglegemini, SiPostgresql, SiRedis, SiMongodb, SiNodedotjs, SiPython, SiFastapi, SiReact, SiNextdotjs, SiTypescript, SiPhp, SiDocker, SiPodman, SiGitlab } from "react-icons/si";
-import { FaDatabase, FaChartBar } from "react-icons/fa";
+import { SiN8N, SiClaude, SiGithubcopilot, SiOpenaigym, SiGooglegemini, SiGooglecloud, SiPostgresql, SiRedis, SiMongodb, SiNodedotjs, SiPython, SiFastapi, SiReact, SiNextdotjs, SiTypescript, SiPhp, SiDocker, SiPodman, SiGitlab } from "react-icons/si";
+import { FaDatabase, FaChartBar, FaAws  } from "react-icons/fa";
+import { TbBrandAzure } from "react-icons/tb";
 import { GrOracle } from "react-icons/gr";
 import { IoLogoTableau } from "react-icons/io5";
 
@@ -8,7 +9,7 @@ export type Tool = { name: string; icon: IconType; color: string };
 export const toolGroups: { title: string; tools: Tool[] }[] = [
   {
     title: "Automatización e IA", tools: [
-      { name: "n8n (aprendiendo)", icon: SiN8N, color: "#ea4b71" },
+      { name: "n8n", icon: SiN8N, color: "#ea4b71" },
       { name: "Claude Code", icon: SiClaude, color: "#d97757" },
       { name: "Copilot", icon: SiGithubcopilot, color: "#8957e5"},
       { name: "ChatGPT", icon: SiOpenaigym , color: "#10a37f"},
@@ -39,6 +40,12 @@ export const toolGroups: { title: string; tools: Tool[] }[] = [
       { name: "Docker", icon: SiDocker, color: "#2496ed" },
       { name: "Podman", icon: SiPodman, color: "#a35cd1" },
       { name: "GitLab CI/CD", icon: SiGitlab, color: "#fc6d26" }]
+  },
+  {
+    title: "Cloud", tools: [
+      { name: "AWS", icon: FaAws, color: "#2496ed" },
+      { name: "GCP", icon: SiGooglecloud , color: "#a35cd1" },
+      { name: "Azure", icon: TbBrandAzure , color: "#fc6d26" }]
   },
 ];
 export const certs = ["Oracle PL/SQL Avanzado", "PostgreSQL", "ISO 27001 y Desarrollo de Software Seguro", "Node.js 2025: APIs RESTful", "Docker OCI con Podman", 
