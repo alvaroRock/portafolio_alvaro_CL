@@ -18,6 +18,7 @@ export default function Home() {
           <div className="hero-t">
             <p className="kicker">Ingeniero en Informática Empresarial</p>
             <h1>Álvaro<br />Cáceres Leiva</h1>
+            <p className="motto">Escala a conciencia. <em>Asegura cada paso.</em></p>
             <p className="lead">Transformo datos en decisiones y construyo el software que los respalda. Business Intelligence, desarrollo full stack y automatización con IA.</p>
             <div className="btns"><a className="btn p" href="#proyectos">Ver proyectos</a><a className="btn" href="#contacto">Contacto</a></div>
           </div>

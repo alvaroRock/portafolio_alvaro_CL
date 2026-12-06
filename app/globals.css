@@ -59,7 +59,23 @@ a {
     outline-offset: 3px
 }
 
-.rail .fg{stroke:var(--acc);fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:9999;stroke-dashoffset:9999}
+.rail {
+    position: fixed;
+    left: 14px;
+    top: 8vh;
+    height: 84vh;
+    width: 30px;
+    z-index: 5;
+    pointer-events: none
+}
+
+.rail svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible
+}
 
 .rail .bg {
     stroke: var(--line);
@@ -74,14 +90,19 @@ a {
     stroke-linecap: round
 }
 
-.rail circle {
-    fill: var(--line);
-    transition: fill .3s, r .3s
+.rail i {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--line);
+    transition: background .3s, transform .3s
 }
 
-.rail circle.on {
-    fill: var(--hold);
-    r: 7
+.rail i.on {
+    background: var(--hold);
+    transform: scale(1.5)
 }
 
 .btns {
@@ -611,4 +632,111 @@ footer h2 {
 
 .other p {
     margin: 0
+}
+
+.rail .climber {
+    position: absolute;
+    width: 36px;
+    height: 43px;
+    transform: translate(-50%, -54%);
+    transform-origin: 50% 54%
+}
+
+.climber svg {
+    display: block;
+    overflow: visible
+}
+
+.climber path,
+.climber circle,
+.climber rect {
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.climber .body,
+.climber .arm,
+.climber .leg path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3.2
+}
+
+.climber .arm {
+    stroke-width: 2.6
+}
+
+.climber .head {
+    fill: var(--ink)
+}
+
+.climber .helmet {
+    fill: var(--hold)
+}
+
+.climber .harness {
+    fill: var(--acc)
+}
+
+.climber .sway {
+    transform-origin: 22px 28px;
+    transform-box: view-box;
+    animation: sway 3.2s ease-in-out infinite
+}
+
+.climber .leg {
+    transform-origin: 22px 28px;
+    transform-box: view-box
+}
+
+.climber.moving .l1 {
+    animation: kick .45s ease-in-out infinite
+}
+
+.climber.moving .l2 {
+    animation: kick .45s ease-in-out infinite .22s
+}
+
+@keyframes sway {
+
+    0%,
+    100% {
+        transform: rotate(-5deg)
+    }
+
+    50% {
+        transform: rotate(5deg)
+    }
+}
+
+@keyframes kick {
+
+    0%,
+    100% {
+        transform: rotate(0)
+    }
+
+    50% {
+        transform: rotate(-16deg)
+    }
+}
+
+@media (max-width:640px) {
+    .rail .climber {
+        width: 26px;
+        height: 31px
+    }
+
+    .climber svg {
+        width: 26px;
+        height: 31px
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .climber .sway,
+    .climber .leg {
+        animation: none !important
+    }
 }

@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 import { SiN8N, SiClaude, SiGithubcopilot, SiOpenaigym, SiGooglegemini, SiGooglecloud, SiPostgresql, SiRedis, SiMongodb, SiNodedotjs, SiPython, SiFastapi, SiReact, SiNextdotjs, SiTypescript, SiPhp, SiDocker, SiPodman, SiGitlab } from "react-icons/si";
-import { FaDatabase, FaChartBar, FaAws  } from "react-icons/fa";
+import { FaDatabase, FaChartBar, FaAws, FaShieldAlt, FaCheckDouble, FaProjectDiagram, FaTasks } from "react-icons/fa";
 import { TbBrandAzure } from "react-icons/tb";
 import { GrOracle } from "react-icons/gr";
 import { IoLogoTableau } from "react-icons/io5";
@@ -11,9 +11,9 @@ export const toolGroups: { title: string; tools: Tool[] }[] = [
     title: "Automatización e IA", tools: [
       { name: "n8n", icon: SiN8N, color: "#ea4b71" },
       { name: "Claude Code", icon: SiClaude, color: "#d97757" },
-      { name: "Copilot", icon: SiGithubcopilot, color: "#8957e5"},
-      { name: "ChatGPT", icon: SiOpenaigym , color: "#10a37f"},
-      { name: "Gemini", icon: SiGooglegemini, color: "#8e75ff" }] 
+      { name: "Copilot", icon: SiGithubcopilot, color: "#8957e5" },
+      { name: "ChatGPT", icon: SiOpenaigym, color: "#10a37f" },
+      { name: "Gemini", icon: SiGooglegemini, color: "#8e75ff" }]
   },
   {
     title: "Datos y BI", tools: [
@@ -44,17 +44,24 @@ export const toolGroups: { title: string; tools: Tool[] }[] = [
   {
     title: "Cloud", tools: [
       { name: "AWS", icon: FaAws, color: "#2496ed" },
-      { name: "GCP", icon: SiGooglecloud , color: "#a35cd1" },
-      { name: "Azure", icon: TbBrandAzure , color: "#fc6d26" }]
+      { name: "GCP", icon: SiGooglecloud, color: "#a35cd1" },
+      { name: "Azure", icon: TbBrandAzure, color: "#fc6d26" }]
+  },
+  {
+    title: "Calidad y seguridad", tools: [
+      { name: "ISO 27001", icon: FaShieldAlt, color: "#3fb8af" },
+      { name: "Calidad de datos (DAMA)", icon: FaCheckDouble, color: "#8892bf" },
+      { name: "BPMN 2.0", icon: FaProjectDiagram, color: "#e4572e" },
+      { name: "Scrum / Kanban", icon: FaTasks, color: "#f3c440" }]
   },
 ];
-export const certs = ["Oracle PL/SQL Avanzado", "PostgreSQL", "ISO 27001 y Desarrollo de Software Seguro", "Node.js 2025: APIs RESTful", "Docker OCI con Podman", 
-                      "Tableau Public Specialist", "CertiProf BI Foundation (BIFPC)", "Scrum, Kanban y JIRA,", "Salesforce para administradores esencial", "Curso completo de Claude",
-                      "Comunicación Efectiva Potencia tus Habilidades Clave", "Gestiona tu proyecto con JIRA y SCRUM desde cero", "Inteligencia Artificial para Negocios",
-                      "SQL de cero Tu guía práctica con PostgreSQL"];
+export const certs = ["Oracle PL/SQL Avanzado", "PostgreSQL", "ISO 27001 y Desarrollo de Software Seguro", "Node.js 2025: APIs RESTful", "Docker OCI con Podman",
+  "Tableau Public Specialist", "CertiProf BI Foundation (BIFPC)", "Scrum, Kanban y JIRA,", "Salesforce para administradores esencial", "Curso completo de Claude",
+  "Comunicación Efectiva Potencia tus Habilidades Clave", "Gestiona tu proyecto con JIRA y SCRUM desde cero", "Inteligencia Artificial para Negocios",
+  "SQL de cero Tu guía práctica con PostgreSQL"];
 export const projects = [
   { t: "Migración e integración ERP", d: "Intranet a PHP 8 y CodeIgniter 4, conectada al ERP Oracle.", tags: ["Oracle EBS", "PL/SQL", "React", "GitLab"] },
-  { t: "Integración Oracle EBS ↔ CSB System", d: "Integración bidireccional vía PL/SQL y programas concurrentes, junto a levantamiento de requerimientos y modelamiento BPMN 2.0.",  tags: ["Oracle EBS", "PL/SQL", "BPMN 2.0", "CSB System", "GitLab"],},
+  { t: "Integración Oracle EBS ↔ CSB System", d: "Integración bidireccional vía PL/SQL y programas concurrentes, junto a levantamiento de requerimientos y modelamiento BPMN 2.0.", tags: ["Oracle EBS", "PL/SQL", "BPMN 2.0", "CSB System", "GitLab"], },
   { t: "Catálogo con caché Redis", d: "Responde desde caché y consulta Postgres solo si hace falta.", tags: ["Node.js", "Redis", "PostgreSQL"] },
   { t: "Alertas de precios en tiempo real", d: "Detecta precios anómalos contra el promedio de su categoría.", tags: ["Redis", "Alertas"] },
   { t: "API de cuentas de crédito", d: "Transacciones atómicas para gestionar cuentas bancarias.", tags: ["Node.js", "Express", "MongoDB"] },
@@ -125,15 +132,15 @@ export const jobs: Job[] = [
         period: "mar. 2021 – dic. 2023",
         bullets: [
           "Guié a +30 estudiantes por semestre en laboratorios de Desarrollo Web (Docker, Git, PHP/CodeIgniter 4, Nginx), con evaluaciones docentes sobre 90%.",
-          "Apoyé cátedras de Gestión de Proyectos, Marketing Digital, CMI, KPIs y UI/UX: principios Gestalt, heurísticas de Nielsen y wireframing.",
+          "Apoyé cátedras de Gestión de Proyectos, Procesos de Negocios, Implementación Estrategica, Marketing Digital, CMI, KPIs y UI/UX: principios Gestalt, heurísticas de Nielsen y wireframing.",
         ],
-        tags: ["Docker", "PHP", "PostgreSQL", "BPMN", "CI4", "Power BI", "EXCEL", "Nginx", "UI/UX"],
+        tags: ["Docker", "PHP", "PostgreSQL", "BPMN", "CI4", "Power BI", "EXCEL", "Nginx", "UI/UX", "CMI"],
       },
       {
         title: "Asesor de contenidos · Developer Student Clubs",
         period: "ago. 2021 – dic. 2021",
         bullets: ["Asesor de contenidos del programa de Google que imparte la universidad, con cursos sobre las herramientas de Google para la comunidad."],
-        tags: ["Google Cloud Platform", "Google Drive", " Google Sheep", "Google Colab","GitLab CI/CD"],
+        tags: ["Google Cloud Platform", "Google Drive", " Google Sheep", "Google Colab", "GitLab CI/CD"],
       },
     ],
   },
