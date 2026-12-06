@@ -1,28 +1,70 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-const D = "M15 590C4 520 26 470 15 410S4 300 15 240 26 130 15 70 12 20 15 10";
+
+// Trazado de arriba hacia abajo, para que coincida con el scroll
+const D = "M15 10C12 20 4 10 15 70C26 130 26 180 15 240C4 300 4 350 15 410C26 470 4 520 15 590";
+
+type Dot = { x: number; y: number; f: number };
+
 export default function Rail() {
   const fg = useRef<SVGPathElement>(null);
-  const [dots, setDots] = useState<{ x: number; y: number; on: boolean }[]>([]);
+  const [dots, setDots] = useState<Dot[]>([]);
+  const [progress, setProgress] = useState(0);
+
   useEffect(() => {
-    const p = fg.current!, L = p.getTotalLength();
+    const p = fg.current!;
+    const L = p.getTotalLength();
     p.style.strokeDasharray = `${L}`;
-    const hs = Array.from(document.querySelectorAll<HTMLElement>("[data-h]"));
-    const pts = hs.map((_, i) => p.getPointAtLength(L * (1 - (i + 1) / (hs.length + 0.2))));
-    const upd = () => {
-      const m = document.documentElement.scrollHeight - innerHeight;
-      p.style.strokeDashoffset = `${L * (1 - (m > 0 ? Math.min(1, scrollY / m) : 0))}`;
-      setDots(pts.map((q, i) => ({ x: q.x, y: q.y, on: hs[i].getBoundingClientRect().top < innerHeight * 0.55 })));
+    p.style.strokeDashoffset = `${L}`;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-h]"));
+    let raf = 0;
+
+    // Posición de cada punto = momento del scroll en que su sección llega al 45% de la pantalla
+    const measure = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      setDots(
+        sections.map((s) => {
+          const top = s.getBoundingClientRect().top + scrollY;
+          const f = max > 0 ? Math.min(1, Math.max(0.03, (top - innerHeight * 0.45) / max)) : 1;
+          const pt = p.getPointAtLength(L * f);
+          return { x: pt.x, y: pt.y, f };
+        })
+      );
     };
-    upd();
-    addEventListener("scroll", upd, { passive: true });
-    return () => removeEventListener("scroll", upd);
+
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const r = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      p.style.strokeDashoffset = `${L * (1 - r)}`;
+      setProgress(r);
+    };
+
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const onResize = () => { measure(); update(); };
+
+    measure();
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onResize);
+    const ro = new ResizeObserver(onResize); // por si cambia el alto de la página (fuentes, imágenes)
+    ro.observe(document.body);
+
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onResize);
+      ro.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
+
   return (
     <svg className="rail" viewBox="0 0 30 600" preserveAspectRatio="none" aria-hidden="true">
       <path className="bg" d={D} />
       <path ref={fg} className="fg" d={D} />
-      {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={5} className={d.on ? "on" : ""} />)}
+      {dots.map((d, i) => (
+        <circle key={i} cx={d.x} cy={d.y} r={5} className={progress >= d.f - 0.001 ? "on" : ""} />
+      ))}
     </svg>
   );
 }
