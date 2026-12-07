@@ -7,19 +7,16 @@ type Dot = { x: number; y: number; f: number };
 
 export default function Rail() {
   const fg = useRef<SVGPathElement>(null);
-  const climber = useRef<HTMLDivElement>(null);
   const [dots, setDots] = useState<Dot[]>([]);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const p = fg.current!;
-    const c = climber.current!;
     const L = p.getTotalLength();
     p.style.strokeDasharray = `${L}`;
     p.style.strokeDashoffset = `${L}`;
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-h]"));
     let raf = 0;
-    let stop: ReturnType<typeof setTimeout>;
 
     const measure = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -40,19 +37,10 @@ export default function Rail() {
       const max = document.documentElement.scrollHeight - innerHeight;
       const r = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
       p.style.strokeDashoffset = `${L * (1 - r)}`;
-      // el escalador cuelga del final de la cuerda
-      const pt = p.getPointAtLength(L * r);
-      c.style.left = `${(pt.x / 30) * 100}%`;
-      c.style.top = `${(pt.y / 600) * 100}%`;
       setProgress(r);
     };
 
-    const onScroll = () => {
-      c.classList.add("moving");
-      clearTimeout(stop);
-      stop = setTimeout(() => c.classList.remove("moving"), 160);
-      if (!raf) raf = requestAnimationFrame(update);
-    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     const onResize = () => { measure(); update(); };
 
     measure();
@@ -66,7 +54,6 @@ export default function Rail() {
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onResize);
       ro.disconnect();
-      clearTimeout(stop);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
@@ -84,22 +71,6 @@ export default function Rail() {
           style={{ left: `${(d.x / 30) * 100}%`, top: `${(d.y / 600) * 100}%` }}
         />
       ))}
-      <div className="climber" ref={climber}>
-        <svg viewBox="0 0 44 52" width="36" height="43">
-          <g className="sway">
-            {/* piernas: apoyadas en la pared (a la derecha) */}
-            <g className="leg l1"><path d="M22 28L31 29L37 38" /><path d="M35 38.5h5" /></g>
-            <g className="leg l2"><path d="M22 28L30 33L36 44" /><path d="M34 44.5h5" /></g>
-            {/* torso, brazo y cabeza, inclinado hacia atrás */}
-            <path className="body" d="M22 28L15 17" />
-            <path className="arm" d="M15 18L20 26L22 33" />
-            <circle className="head" cx="12" cy="12" r="4.5" />
-            <path className="helmet" d="M7.5 11.5a4.5 4.5 0 0 1 9 0z" />
-            {/* arnés */}
-            <rect className="harness" x="19.5" y="26" width="5" height="4" rx="1" />
-          </g>
-        </svg>
-      </div>
     </div>
   );
 }

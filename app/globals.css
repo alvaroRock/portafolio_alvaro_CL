@@ -59,6 +59,7 @@ a {
     outline-offset: 3px
 }
 
+/* Riel de scroll */
 .rail {
     position: fixed;
     left: 14px;
@@ -105,6 +106,7 @@ a {
     transform: scale(1.5)
 }
 
+/* Botones */
 .btns {
     display: flex;
     gap: 12px;
@@ -131,6 +133,7 @@ a {
     color: #0d1514
 }
 
+/* Secciones */
 section {
     padding: 76px 0 4px
 }
@@ -159,6 +162,7 @@ h2 {
     transform: none
 }
 
+/* Experiencia */
 .job {
     border-left: 2px solid var(--line);
     padding: 0 0 26px 22px;
@@ -178,7 +182,7 @@ h2 {
 }
 
 .job h3 {
-    font-size: 1.2rem
+    font-size: 1.4rem
 }
 
 .job .m {
@@ -196,6 +200,58 @@ h2 {
     margin-bottom: 5px
 }
 
+.role {
+    margin-top: 18px
+}
+
+.role-h {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px
+}
+
+.role-h b {
+    font-size: 1.05rem
+}
+
+.role-h span {
+    color: var(--acc);
+    font-weight: 600;
+    font-size: .9rem
+}
+
+.role .tags {
+    margin-top: 12px
+}
+
+.others-t {
+    margin: 40px 0 14px;
+    font-size: 1.1rem;
+    color: var(--mute)
+}
+
+.others {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px
+}
+
+.other {
+    border-top-color: var(--acc)
+}
+
+.other .m {
+    margin: 0 0 8px;
+    font-size: .88rem
+}
+
+.other p {
+    margin: 0
+}
+
+/* Proyectos */
 .vias {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -238,6 +294,7 @@ h2 {
     border-radius: 99px
 }
 
+/* Herramientas */
 .grp {
     margin-bottom: 24px
 }
@@ -276,6 +333,7 @@ h2 {
     flex: none
 }
 
+/* Certificaciones */
 .certs {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -304,6 +362,7 @@ h2 {
     color: var(--acc)
 }
 
+/* Contacto */
 footer {
     padding: 84px 0 70px
 }
@@ -312,28 +371,7 @@ footer h2 {
     font-size: clamp(2rem, 6vw, 3.4rem)
 }
 
-@media (max-width:640px) {
-    main {
-        padding-left: 46px
-    }
-
-    .rail {
-        left: 6px;
-        width: 24px
-    }
-}
-
-@media (prefers-reduced-motion:reduce) {
-    * {
-        transition: none !important
-    }
-
-    .rv {
-        opacity: 1;
-        transform: none
-    }
-}
-
+/* Fondo topográfico */
 .topo {
     position: fixed;
     inset: 0;
@@ -362,6 +400,7 @@ footer h2 {
     }
 }
 
+/* Navegación */
 .nav {
     position: sticky;
     top: 0;
@@ -422,6 +461,7 @@ footer h2 {
     color: #1b1a18
 }
 
+/* Hero */
 .hero {
     min-height: calc(100vh - 62px);
     display: grid;
@@ -445,6 +485,22 @@ footer h2 {
     font-weight: 800;
     letter-spacing: -.04em;
     line-height: .95
+}
+
+.hero .motto {
+    font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -.01em;
+    margin: 20px 0 0
+}
+
+.hero .motto em {
+    font-style: normal;
+    color: var(--acc)
+}
+
+.hero .motto+.lead {
+    margin-top: 10px
 }
 
 .hero .lead {
@@ -505,6 +561,7 @@ footer h2 {
     }
 }
 
+/* Marquesina de herramientas */
 .marquee {
     overflow: hidden;
     border-block: 1px solid var(--line);
@@ -544,6 +601,7 @@ footer h2 {
     }
 }
 
+/* Responsive */
 @media (max-width:860px) {
     .hero {
         grid-template-columns: 1fr;
@@ -569,174 +627,32 @@ footer h2 {
     }
 }
 
+@media (max-width:640px) {
+    main {
+        padding-left: 46px
+    }
+
+    .rail {
+        left: 6px;
+        width: 24px
+    }
+}
+
+/* Movimiento reducido */
 @media (prefers-reduced-motion:reduce) {
+    * {
+        transition: none !important
+    }
+
+    .rv {
+        opacity: 1;
+        transform: none
+    }
 
     .topo path,
     .hero-v img,
     .ring,
     .track {
-        animation: none !important
-    }
-}
-
-.job h3 {
-    font-size: 1.4rem
-}
-
-.role {
-    margin-top: 18px
-}
-
-.role-h {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 6px
-}
-
-.role-h b {
-    font-size: 1.05rem
-}
-
-.role-h span {
-    color: var(--acc);
-    font-weight: 600;
-    font-size: .9rem
-}
-
-.role .tags {
-    margin-top: 12px
-}
-
-.others-t {
-    margin: 40px 0 14px;
-    font-size: 1.1rem;
-    color: var(--mute)
-}
-
-.others {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 14px
-}
-
-.other {
-    border-top-color: var(--acc)
-}
-
-.other .m {
-    margin: 0 0 8px;
-    font-size: .88rem
-}
-
-.other p {
-    margin: 0
-}
-
-.rail .climber {
-    position: absolute;
-    width: 36px;
-    height: 43px;
-    transform: translate(-50%, -54%);
-    transform-origin: 50% 54%
-}
-
-.climber svg {
-    display: block;
-    overflow: visible
-}
-
-.climber path,
-.climber circle,
-.climber rect {
-    stroke-linecap: round;
-    stroke-linejoin: round
-}
-
-.climber .body,
-.climber .arm,
-.climber .leg path {
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: 3.2
-}
-
-.climber .arm {
-    stroke-width: 2.6
-}
-
-.climber .head {
-    fill: var(--ink)
-}
-
-.climber .helmet {
-    fill: var(--hold)
-}
-
-.climber .harness {
-    fill: var(--acc)
-}
-
-.climber .sway {
-    transform-origin: 22px 28px;
-    transform-box: view-box;
-    animation: sway 3.2s ease-in-out infinite
-}
-
-.climber .leg {
-    transform-origin: 22px 28px;
-    transform-box: view-box
-}
-
-.climber.moving .l1 {
-    animation: kick .45s ease-in-out infinite
-}
-
-.climber.moving .l2 {
-    animation: kick .45s ease-in-out infinite .22s
-}
-
-@keyframes sway {
-
-    0%,
-    100% {
-        transform: rotate(-5deg)
-    }
-
-    50% {
-        transform: rotate(5deg)
-    }
-}
-
-@keyframes kick {
-
-    0%,
-    100% {
-        transform: rotate(0)
-    }
-
-    50% {
-        transform: rotate(-16deg)
-    }
-}
-
-@media (max-width:640px) {
-    .rail .climber {
-        width: 26px;
-        height: 31px
-    }
-
-    .climber svg {
-        width: 26px;
-        height: 31px
-    }
-}
-
-@media (prefers-reduced-motion:reduce) {
-
-    .climber .sway,
-    .climber .leg {
         animation: none !important
     }
 }
