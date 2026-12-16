@@ -65,6 +65,7 @@ export const projects = [
   { t: "Catálogo con caché Redis", d: "Responde desde caché y consulta Postgres solo si hace falta.", tags: ["Node.js", "Redis", "PostgreSQL"] },
   { t: "Alertas de precios en tiempo real", d: "Detecta precios anómalos contra el promedio de su categoría.", tags: ["Redis", "Alertas"] },
   { t: "API de cuentas de crédito", d: "Transacciones atómicas para gestionar cuentas bancarias.", tags: ["Node.js", "Express", "MongoDB"] },
+  { t: "Radar TI", d: "Plataforma de Gestión y Monitoreo de Riesgos Tecnológicos", tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker"]  },
 ];
 export type Role = { title: string; period: string; bullets: string[]; tags?: string[] };
 export type Job = { company: string; place: string; period: string; roles: Role[] };
