@@ -3,7 +3,7 @@ import { SiN8N, SiClaude, SiGithubcopilot, SiOpenaigym, SiGooglegemini, SiGoogle
 import { FaDatabase, FaChartBar, FaAws, FaShieldAlt, FaCheckDouble, FaProjectDiagram, FaTasks } from "react-icons/fa";
 import { TbBrandAzure } from "react-icons/tb";
 import { GrOracle } from "react-icons/gr";
-import { IoLogoTableau } from "react-icons/io5";
+import { IoLogoTableau, IoLogoVercel} from "react-icons/io5";
 
 export type Tool = { name: string; icon: IconType; color: string };
 export const toolGroups: { title: string; tools: Tool[] }[] = [
@@ -17,13 +17,13 @@ export const toolGroups: { title: string; tools: Tool[] }[] = [
   },
   {
     title: "Datos y BI", tools: [
+      { name: "Tableau", icon: IoLogoTableau, color: "#5b8def" },
+      { name: "Power BI", icon: FaChartBar, color: "#f2c811" },
       { name: "Oracle EBS", icon: GrOracle, color: "#f80000" },
       { name: "PL/SQL", icon: FaDatabase, color: "#e4572e" },
       { name: "PostgreSQL", icon: SiPostgresql, color: "#4a90c2" },
       { name: "Redis", icon: SiRedis, color: "#ff4438" },
-      { name: "MongoDB", icon: SiMongodb, color: "#47a248" },
-      { name: "Tableau", icon: IoLogoTableau, color: "#5b8def" },
-      { name: "Power BI", icon: FaChartBar, color: "#f2c811" }]
+      { name: "MongoDB", icon: SiMongodb, color: "#47a248" }]
   },
   {
     title: "Desarrollo", tools: [
@@ -39,6 +39,7 @@ export const toolGroups: { title: string; tools: Tool[] }[] = [
     title: "Infraestructura", tools: [
       { name: "Docker", icon: SiDocker, color: "#2496ed" },
       { name: "Podman", icon: SiPodman, color: "#a35cd1" },
+      { name: "Vercel", icon: IoLogoVercel, color: "#ffffff" }, 
       { name: "GitLab CI/CD", icon: SiGitlab, color: "#fc6d26" }]
   },
   {
@@ -60,18 +61,18 @@ export const certs = ["Oracle PL/SQL Avanzado", "PostgreSQL", "ISO 27001 y Desar
   "Comunicación Efectiva Potencia tus Habilidades Clave", "Gestiona tu proyecto con JIRA y SCRUM desde cero", "Inteligencia Artificial para Negocios",
   "SQL de cero Tu guía práctica con PostgreSQL"];
 export const projects = [
-  { t: "Migración e integración ERP", d: "Intranet a PHP 8 y CodeIgniter 4, conectada al ERP Oracle.", tags: ["Oracle EBS", "PL/SQL", "React", "GitLab"] },
+  { t: "Migración e integración ERP", d: "Modernización de intranet legacy a PHP 8 y CodeIgniter 4 integrada con Oracle EBS, mejorando mantenibilidad, seguridad y despliegue continuo.", tags: ["Oracle EBS", "PL/SQL", "React", "GitLab"] },
   { t: "Integración Oracle EBS ↔ CSB System", d: "Integración bidireccional vía PL/SQL y programas concurrentes, junto a levantamiento de requerimientos y modelamiento BPMN 2.0.", tags: ["Oracle EBS", "PL/SQL", "BPMN 2.0", "CSB System", "GitLab"], },
-  { t: "Catálogo con caché Redis", d: "Responde desde caché y consulta Postgres solo si hace falta.", tags: ["Node.js", "Redis", "PostgreSQL"] },
-  { t: "Alertas de precios en tiempo real", d: "Detecta precios anómalos contra el promedio de su categoría.", tags: ["Redis", "Alertas"] },
+  { t: "Catálogo con caché Redis", d: "API de catálogo con estrategia cache-aside en Redis y respaldo en PostgreSQL para reducir la latencia y la carga en la base de datos.", tags: ["Node.js", "Redis", "PostgreSQL"] },
+  { t: "Alertas de precios en tiempo real", d: "Motor de monitoreo en tiempo real que detecta desviaciones de precios frente al promedio de su categoría y dispara alertas automáticas.", tags: ["Redis", "Alertas"] },
   { t: "API de cuentas de crédito", d: "Transacciones atómicas para gestionar cuentas bancarias.", tags: ["Node.js", "Express", "MongoDB"] },
-  { t: "Radar TI", d: "Plataforma de Gestión y Monitoreo de Riesgos Tecnológicos", tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker"]  },
+  { t: "Radar TI - Dashboard de Riesgos", d: "Plataforma en desarrollo para centralizar, evaluar y monitorear riesgos tecnológicos y alertas operativas.", tags: ["En desarrollo", "Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Docker"]  },
 ];
 export type Role = { title: string; period: string; bullets: string[]; tags?: string[] };
 export type Job = { company: string; place: string; period: string; roles: Role[] };
 
 export const jobs: Job[] = [
-  {
+  /**{
     company: "Proyectos independientes",
     place: "Santiago · Remoto",
     period: "abr. 2026 – presente",
@@ -87,7 +88,7 @@ export const jobs: Job[] = [
         tags: ["React Native", "Next.js", "Node.js", "FastAPI", "APIS", "Redis", "Vibe Coding", "Claude Code", "OpenAI"],
       },
     ],
-  },
+  }, */
   {
     company: "PF Alimentos",
     place: "Talca · Presencial",
@@ -149,8 +150,8 @@ export const jobs: Job[] = [
 
 export const others = [
   { title: "Desarrollador web", org: "Postgrados FEN, Universidad de Talca", period: "ene. – may. 2023", text: "Desplegué infraestructura para campañas de mailing masivo y captación de leads, aumentando la conversión de postulantes a postgrado." },
-  { title: "Practicante de Infraestructura TI y ERP", org: "Agrícola Tenquelen S.A.", period: "ene. – mar. 2022", text: "Implementé el ERP open source Dolibarr para gestión de pallets, con servidor Ubuntu Server y Nginx desde cero." },
+  { title: "Consultoria de Infraestructura TI y ERP", org: "Agrícola Tenquelen S.A.", period: "ene. – mar. 2022", text: "Implementé el ERP open source Dolibarr para gestión de pallets, con servidor Ubuntu Server y Nginx desde cero." },
   { title: "Consultor TI y desarrollador web", org: "FQ Doors & Hardware · EE. UU.", period: "ene. – mar. 2020", text: "Rediseñé el sitio corporativo y ejecuté consultoría de marketing digital en inglés para el mercado estadounidense." },
   { title: "Implementación de software de licitaciones", org: "Gi3 Gestión de Ingeniería 3D", period: "abr. – nov. 2018", text: "Modelo de base de datos, interfaces UI/UX y módulo de licitaciones en C# que automatiza la gestión de ofertas y documentos." },
-  { title: "Practicante de Marketing Digital", org: "Taichi Linaje Sun", period: "feb. – mar. 2021", text: "Estrategia de marketing digital y estudio de mercado que aumentó la captación de usuarios en redes sociales." },
+  { title: "Consultoria de Marketing Digital", org: "Taichi Linaje Sun", period: "feb. – mar. 2021", text: "Estudio de mercado y estrategia digital basada en análisis de audiencia, logrando incrementar la captación de usuarios en redes sociales." },
 ];
